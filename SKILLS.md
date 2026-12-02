@@ -15,6 +15,10 @@ Write repository documentation and code/configuration comments in English. Prese
 5. Update `products.<id>` in every language in `translations.json`. Product name changes must also appear in WhatsApp messages.
 6. Rebuild and verify the card and purchase message in English and Spanish.
 
+When the owner confirms that a product has fully sold out, set its `quantity` to `0`. Keep the record, ID, price, images, and translations. For a partial sale, update the remaining quantity. Positive stock restores the purchase link on the next build.
+
+Verify that the sold-out card has a red overlay and a translated badge, and that its gallery and shared URL still open. Confirm that the WhatsApp purchase link is absent for the sold-out product. In both catalogs, switch between all products and available products only. Check that the filter hides zero-stock cards and works with both price sort directions.
+
 **Expected result:** consistent inventory without accidental duplicates or missing translations.
 
 ## 2. Add images and galleries

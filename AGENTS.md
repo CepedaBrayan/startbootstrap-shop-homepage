@@ -26,6 +26,8 @@ Maintain a static WhatsApp shopping catalog with Apparel and Garage Sale, transl
 - Edit source files and rebuild. Never fix a page only in `dist/`.
 - Keep IDs stable when renaming products. Synchronize `products.<id>` across all languages.
 - Do not invent prices, sizes, quantities, warranties, or product attributes. Respect unit pricing and distinguish pairs from packages.
+- Preserve sold-out products in `src/data/products.json` with `quantity: 0` and unchanged IDs, prices, and photos. Show the localized sold-out badge and red cover overlay, keep galleries and share links working, and omit the WhatsApp purchase link for these products.
+- Both catalogs show all products by default. The availability filter hides zero-stock cards when visitors select available products only, independently of price sorting.
 - Preserve original photo files, resolution, and bytes unless a transformation is requested. Do not artificially enlarge small images to imply higher quality.
 - Show photos completely and preserve their proportions. Unused space always uses the shared white background from the stylesheet, regardless of product or site theme. Do not add per-image configuration or inline styles for this uniform value.
 - Add visible text and accessible labels to the dictionary. Preserve placeholders and the language of WhatsApp messages.
