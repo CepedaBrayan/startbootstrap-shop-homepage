@@ -302,6 +302,22 @@
   ],
   "garage": [
     {
+      "id": "pirelli-racing-umbrella",
+      "name": "Pirelli Racing umbrella - black and yellow",
+      "quantity": 1,
+      "size": null,
+      "sizeUnit": null,
+      "price": 60000,
+      "images": [
+        "garage/pirelli-racing-umbrella-open-interior.webp",
+        "garage/pirelli-racing-umbrella-open-exterior.webp",
+        "garage/pirelli-racing-umbrella-open-angle.webp",
+        "garage/pirelli-racing-umbrella-closed-side.webp",
+        "garage/pirelli-racing-umbrella-closed-front.webp"
+      ],
+      "imageFit": "contain"
+    },
+    {
       "id": "xiaomi-smart-band-8-pro",
       "name": "Xiaomi SmartWatch Smart Band 8 Pro - used - good condition",
       "quantity": 0,
