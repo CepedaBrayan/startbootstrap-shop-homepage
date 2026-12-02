@@ -59,7 +59,7 @@
     {
       "id": "adidas-tiro-bag",
       "name": "Adidas tiro bag",
-      "quantity": 1,
+      "quantity": 0,
       "size": null,
       "sizeUnit": null,
       "price": 95000,
@@ -161,7 +161,7 @@
     {
       "id": "adidas-women-pink-jogger",
       "name": "Adidas women pink jogger",
-      "quantity": 1,
+      "quantity": 0,
       "size": "S",
       "sizeUnit": null,
       "price": 200000,
@@ -174,7 +174,7 @@
     {
       "id": "adidas-women-gray-hoodie",
       "name": "Adidas women gray hoodie",
-      "quantity": 1,
+      "quantity": 0,
       "size": "S",
       "sizeUnit": null,
       "price": 200000,
@@ -262,7 +262,7 @@
     {
       "id": "puma-premium-socks",
       "name": "Puma White Socks",
-      "quantity": 2,
+      "quantity": 0,
       "size": "S-L",
       "sizeUnit": null,
       "price": 25000,
@@ -276,7 +276,7 @@
     {
       "id": "adidas-white-socks",
       "name": "Adidas White Socks",
-      "quantity": 6,
+      "quantity": 0,
       "size": "S-L",
       "sizeUnit": null,
       "price": 25000,
@@ -289,7 +289,7 @@
     {
       "id": "puma-black-socks",
       "name": "Puma Black Socks",
-      "quantity": 1,
+      "quantity": 0,
       "size": "S-L",
       "sizeUnit": null,
       "price": 25000,
@@ -304,7 +304,7 @@
     {
       "id": "xiaomi-smart-band-8-pro",
       "name": "Xiaomi SmartWatch Smart Band 8 Pro - used - good condition",
-      "quantity": 1,
+      "quantity": 0,
       "size": null,
       "sizeUnit": null,
       "price": 120000,
@@ -359,7 +359,7 @@
     {
       "id": "black-box-for-electronical-devices",
       "name": "Black box for electronical devices",
-      "quantity": 1,
+      "quantity": 0,
       "size": null,
       "sizeUnit": null,
       "price": 50000,

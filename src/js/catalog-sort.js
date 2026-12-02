@@ -5,6 +5,8 @@
         document.querySelectorAll('[data-catalog]').forEach(function (catalog) {
             const select = catalog.querySelector('[data-price-sort]');
             const grid = catalog.querySelector('[data-product-grid]');
+            const availability = catalog.querySelector('[data-availability-filter]');
+            const emptyMessage = catalog.querySelector('[data-availability-empty]');
             if (!select || !grid) return;
 
             const products = Array.from(grid.children).map(function (element, index) {
@@ -23,6 +25,17 @@
 
             select.addEventListener('change', sortProducts);
             sortProducts();
+
+            function filterProducts() {
+                const availableOnly = availability.value === 'available';
+                for (const {element} of products) {
+                    element.hidden = availableOnly && element.dataset.productAvailability === 'sold-out';
+                }
+                emptyMessage.hidden = products.some(({element}) => !element.hidden);
+            }
+
+            availability.addEventListener('change', filterProducts);
+            filterProducts();
         });
     }
 

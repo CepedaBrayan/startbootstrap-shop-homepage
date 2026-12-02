@@ -1,29 +1,39 @@
 mixin productCard(product)
-  .col.mb-5(data-product-price=product.price)
+  - const soldOut = product.quantity === 0
+  .col.mb-5(data-product-price=product.price, data-product-availability=soldOut ? 'sold-out' : 'available')
     .card.h-100
-      if product.images.length
-        button.product-photo(type='button', data-bs-toggle='modal', data-bs-target=`#modal-${product.id}`, aria-label=`View photos: ${product.name}`, data-i18n-aria-label='photo.view', data-product-id=product.id)
-          img.card-img-top.product-image(class=product.imageFit === 'contain' ? 'product-image-contain' : '', src=`../assets/img/${product.images[0]}`, alt=product.name, data-i18n-alt=`products.${product.id}`, loading='lazy')
-      else
-        .product-placeholder(role='img', aria-label=`${product.name}: photo coming soon`, data-i18n='photo.pending', data-i18n-aria-label='photo.pendingAlt', data-product-id=product.id) Photo coming soon
+      .product-cover
+        if product.images.length
+          button.product-photo(type='button', data-bs-toggle='modal', data-bs-target=`#modal-${product.id}`, aria-label=`View photos: ${product.name}`, data-i18n-aria-label='photo.view', data-product-id=product.id)
+            img.card-img-top.product-image(class=product.imageFit === 'contain' ? 'product-image-contain' : '', src=`../assets/img/${product.images[0]}`, alt=product.name, data-i18n-alt=`products.${product.id}`, loading='lazy')
+        else
+          .product-placeholder(role='img', aria-label=`${product.name}: photo coming soon`, data-i18n='photo.pending', data-i18n-aria-label='photo.pendingAlt', data-product-id=product.id) Photo coming soon
+        if soldOut
+          .sold-out-overlay
+            span.badge.rounded-pill.sold-out-badge(data-i18n='product.soldOut') Sold out
       .card-body.p-4.text-center
         h5.fw-bolder(data-i18n=`products.${product.id}`)= product.name
         if product.size
           p.mb-2(data-i18n='product.size', data-i18n-params=JSON.stringify({size: product.size + (product.sizeUnit ? ' ' + product.sizeUnit : '')})) Size #{product.size}#{product.sizeUnit ? ' ' + product.sizeUnit : ''}
-        p.mb-2.text-muted(data-i18n=`product.available.${product.quantity === 1 ? 'one' : 'other'}`, data-i18n-params=JSON.stringify({count: product.quantity})) #{product.quantity} available
+        unless soldOut
+          p.mb-2.text-muted(data-i18n=`product.available.${product.quantity === 1 ? 'one' : 'other'}`, data-i18n-params=JSON.stringify({count: product.quantity})) #{product.quantity} available
         p.mb-0
           span= '$' + product.price.toLocaleString('es-CO') + ' COP'
           if product.saleUnit === 'pair'
             span(data-i18n='product.pair')  / pair
-      .card-footer.p-4.pt-0.border-top-0.bg-transparent.text-center
-        a.btn.btn-success(href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, me interesa ' + product.name + (product.size ? ' (talla ' + product.size + (product.sizeUnit ? ' ' + product.sizeUnit : '') + ')' : ''))}`, target='_blank', rel='noopener noreferrer', data-whatsapp-product=product.id, data-product-size=product.size ? product.size + (product.sizeUnit ? ' ' + product.sizeUnit : '') : '', data-i18n='whatsapp.label') WhatsApp
+      unless soldOut
+        .card-footer.p-4.pt-0.border-top-0.bg-transparent.text-center
+          a.btn.btn-success(href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, me interesa ' + product.name + (product.size ? ' (talla ' + product.size + (product.sizeUnit ? ' ' + product.sizeUnit : '') + ')' : ''))}`, target='_blank', rel='noopener noreferrer', data-whatsapp-product=product.id, data-product-size=product.size ? product.size + (product.sizeUnit ? ' ' + product.sizeUnit : '') : '', data-i18n='whatsapp.label') WhatsApp
 
 mixin productModal(product)
   .modal.fade.product-gallery(id=`modal-${product.id}`, data-gallery-product=product.id, tabindex='-1', aria-labelledby=`title-${product.id}`, aria-describedby=`description-${product.id}`, aria-hidden='true')
     .modal-dialog.modal-lg.modal-dialog-centered.modal-dialog-scrollable
       .modal-content
         .modal-header
-          h5.modal-title(id=`title-${product.id}`, data-i18n=`products.${product.id}`)= product.name
+          div
+            h5.modal-title(id=`title-${product.id}`, data-i18n=`products.${product.id}`)= product.name
+            if product.quantity === 0
+              span.badge.rounded-pill.sold-out-badge(data-i18n='product.soldOut') Sold out
           button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close', data-i18n-aria-label='modal.close')
         .modal-body
           .carousel.slide(id=`carousel-${product.id}`)
@@ -49,11 +59,18 @@ mixin productModal(product)
 
 mixin productCatalog(catalog)
   section(data-catalog)
-    .catalog-toolbar.d-flex.flex-column.flex-sm-row.align-items-sm-center.justify-content-sm-end.gap-2.mb-4
-      label.fw-semibold.mb-0(for='price-sort', data-i18n='sort.label') Sort by
-      select#price-sort.form-select.catalog-sort(data-price-sort)
-        option(value='asc', data-i18n='sort.priceAscending') Price: low to high
-        option(value='desc', data-i18n='sort.priceDescending') Price: high to low
+    .catalog-toolbar.d-flex.flex-column.flex-sm-row.justify-content-sm-end.gap-3.mb-4
+      div
+        label.form-label.fw-semibold.mb-1(for='availability-filter', data-i18n='filter.availability') Availability
+        select#availability-filter.form-select.catalog-sort(data-availability-filter)
+          option(value='all', data-i18n='filter.all') All products
+          option(value='available', data-i18n='filter.available') Available only
+      div
+        label.form-label.fw-semibold.mb-1(for='price-sort', data-i18n='sort.label') Sort by
+        select#price-sort.form-select.catalog-sort(data-price-sort)
+          option(value='asc', data-i18n='sort.priceAscending') Price: low to high
+          option(value='desc', data-i18n='sort.priceDescending') Price: high to low
+    p.text-center.text-muted.mb-5(data-availability-empty, data-i18n='filter.empty', role='status', hidden) No products are currently available.
     .row.gx-4.gx-lg-5.row-cols-2.row-cols-md-3.row-cols-xl-4.justify-content-center(data-product-grid)
       each product in catalog
         +productCard(product)

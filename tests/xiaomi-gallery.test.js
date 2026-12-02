@@ -7,10 +7,9 @@ const { createHash } = require('node:crypto');
 const catalog = require('../src/data/products.json');
 const dictionary = require('../src/data/translations.json');
 
-test('Xiaomi listing has the approved inventory and translated condition', () => {
+test('Xiaomi listing retains its published details and translated condition', () => {
     const product = catalog.garage.find(item => item.id === 'xiaomi-smart-band-8-pro');
     assert(product);
-    assert.equal(product.quantity, 1);
     assert.equal(product.price, 120000);
     assert.equal(product.size, null);
     assert.equal(product.sizeUnit, null);
