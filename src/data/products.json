@@ -199,7 +199,7 @@
     {
       "id": "adidas-basic-men-shoes",
       "name": "Adidas basic men shoes",
-      "quantity": 3,
+      "quantity": 2,
       "size": "10",
       "sizeUnit": "US",
       "price": 200000,
@@ -212,7 +212,7 @@
     {
       "id": "adidas-white-men-shirt",
       "name": "Adidas white men shirt",
-      "quantity": 1,
+      "quantity": 0,
       "size": "M",
       "sizeUnit": null,
       "price": 150000,
@@ -249,7 +249,7 @@
     {
       "id": "adidas-black-long-sleeve-shirt-fit",
       "name": "Adidas black long sleeve shirt - fit",
-      "quantity": 1,
+      "quantity": 0,
       "size": "M",
       "sizeUnit": null,
       "price": 100000,
