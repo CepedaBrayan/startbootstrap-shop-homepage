@@ -33,7 +33,7 @@
     {
       "id": "adidas-water-bottle",
       "name": "Adidas water bottle",
-      "quantity": 1,
+      "quantity": 0,
       "size": null,
       "sizeUnit": null,
       "price": 90000,
@@ -83,7 +83,7 @@
     {
       "id": "adidas-women-duramo-running",
       "name": "Adidas women duramo running",
-      "quantity": 1,
+      "quantity": 0,
       "size": "7",
       "sizeUnit": "US",
       "price": 200000,
@@ -186,7 +186,7 @@
     {
       "id": "adibackpack",
       "name": "Adibackpack",
-      "quantity": 1,
+      "quantity": 0,
       "size": null,
       "sizeUnit": null,
       "price": 100000,
